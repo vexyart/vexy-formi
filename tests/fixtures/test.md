@@ -7,7 +7,7 @@ This is a test Markdown file for testing formatting capabilities of vexy-formi.
 The tool supports various formats including:
 
 - **JavaScript**: Fast minification with esbuild, swc
-- **CSS**: Efficient processing with biome, lightningcss  
+- **CSS**: Efficient processing with biome, lightningcss
 - **Python**: Code formatting with ruff, black
 - **HTML**: Minification with html-minifier-terser
 - **JSON**: Processing with biome, jq
@@ -41,25 +41,25 @@ def calculate_sum(numbers):
 
 ## Tables
 
-| Tool     | Language | Speed |
-|----------|----------|-------|
-| esbuild  | Go       | Fast  |
-| swc      | Rust     | Fast  |
-| biome    | Rust     | Fast  |
-| ruff     | Rust     | Fast  |
+| Tool    | Language | Speed |
+| ------- | -------- | ----- |
+| esbuild | Go       | Fast  |
+| swc     | Rust     | Fast  |
+| biome   | Rust     | Fast  |
+| ruff    | Rust     | Fast  |
 
 ## Lists
 
 1. First item
-2. Second item
+1. Second item
    - Sub-item A
    - Sub-item B
-3. Third item
+1. Third item
 
 ## Links and References
 
 Visit [VexyFormi](https://github.com/vexyart/vexy-formi) for more information.
 
----
+______________________________________________________________________
 
 *This file is used for testing formatting capabilities.*

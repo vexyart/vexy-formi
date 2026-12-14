@@ -85,7 +85,10 @@ class SafetyChecker:
                 total_size += size
 
                 # Check for large individual files
-                if size >= self.thresholds.critical_large_file or size >= self.thresholds.warn_large_file:
+                if (
+                    size >= self.thresholds.critical_large_file
+                    or size >= self.thresholds.warn_large_file
+                ):
                     large_files.append((file_path, size))
 
             except (OSError, FileNotFoundError):

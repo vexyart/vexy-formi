@@ -2,20 +2,20 @@
 
 ## Repository layout
 
-| Path | Content |
-| --- | --- |
-| `src/vexy_formi/cli.py` | The `VFor` class behind `vfor` |
-| `src/vexy_formi/core.py` | `FileProcessor`, batch processing, results |
-| `src/vexy_formi/tools.py` | `ToolManager`: tool lists, detection, execution |
-| `src/vexy_formi/files.py` | `FileHandler`: file discovery, exclusions, validation |
-| `src/vexy_formi/config.py` | Settings from defaults, JSON files and environment |
-| `src/vexy_formi/safety.py` | Risk rating and the confirmation prompt |
-| `src/vexy_formi/performance.py` | Baselines for `perf_check` |
-| `src/vexy_formi/tools_install.py`, `tools_update.py` | `vfor install` and `vfor update` |
-| `tests/` | pytest suite; `tests/fixtures/` holds one sample file per type |
-| `testdata/` | Larger JSON samples (about 11 MB), not shipped in the package |
-| `src_docs/` | Documentation source (this site) |
-| `docs/` | The built site, served by GitHub Pages |
+| Path                                                 | Content                                                        |
+| ---------------------------------------------------- | -------------------------------------------------------------- |
+| `src/vexy_formi/cli.py`                              | The `VFor` class behind `vfor`                                 |
+| `src/vexy_formi/core.py`                             | `FileProcessor`, batch processing, results                     |
+| `src/vexy_formi/tools.py`                            | `ToolManager`: tool lists, detection, execution                |
+| `src/vexy_formi/files.py`                            | `FileHandler`: file discovery, exclusions, validation          |
+| `src/vexy_formi/config.py`                           | Settings from defaults, JSON files and environment             |
+| `src/vexy_formi/safety.py`                           | Risk rating and the confirmation prompt                        |
+| `src/vexy_formi/performance.py`                      | Baselines for `perf_check`                                     |
+| `src/vexy_formi/tools_install.py`, `tools_update.py` | `vfor install` and `vfor update`                               |
+| `tests/`                                             | pytest suite; `tests/fixtures/` holds one sample file per type |
+| `testdata/`                                          | Larger JSON samples (about 11 MB), not shipped in the package  |
+| `src_docs/`                                          | Documentation source (this site)                               |
+| `docs/`                                              | The built site, served by GitHub Pages                         |
 
 ## Set up an environment
 

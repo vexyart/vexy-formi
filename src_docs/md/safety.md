@@ -27,15 +27,15 @@ The library does contain an atomic-write helper (`FileHandler.atomic_write`) tha
 
 Before a file is processed it must pass these checks. A file that fails one is reported as failed, with the reason, and left unchanged.
 
-| Check | Failure message starts with |
-| --- | --- |
-| The path exists and is a regular file | `File does not exist` / `Path is not a file` |
-| Size is not zero and not over 100 MB | `Empty file` / `File too large` |
-| Readable and writable by you | a permission diagnosis |
-| Not binary: no known binary extension (`.png`, `.pdf`, `.zip`, `.svg`, `.exe`, …) and content that looks like text | `Binary file detected` |
-| Can be opened for appending, so it is not locked | `File is locked or permission denied` |
-| Its encoding can be detected and decoded | an encoding message |
-| A tool exists for its extension | `No minification tool available for .<ext>` / `No formatting tool available for .<ext>` |
+| Check                                                                                                              | Failure message starts with                                                             |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| The path exists and is a regular file                                                                              | `File does not exist` / `Path is not a file`                                            |
+| Size is not zero and not over 100 MB                                                                               | `Empty file` / `File too large`                                                         |
+| Readable and writable by you                                                                                       | a permission diagnosis                                                                  |
+| Not binary: no known binary extension (`.png`, `.pdf`, `.zip`, `.svg`, `.exe`, …) and content that looks like text | `Binary file detected`                                                                  |
+| Can be opened for appending, so it is not locked                                                                   | `File is locked or permission denied`                                                   |
+| Its encoding can be detected and decoded                                                                           | an encoding message                                                                     |
+| A tool exists for its extension                                                                                    | `No minification tool available for .<ext>` / `No formatting tool available for .<ext>` |
 
 When you give a directory, files are also filtered by extension and by the exclusion patterns described in [Configuration](configuration.md#exclusion-patterns), before any of these checks.
 
@@ -43,14 +43,14 @@ When you give a directory, files are also filtered by extension and by the exclu
 
 Before a real run (not `--dry_run`), unless you pass `--force`, `vfor` collects the list of files and rates the run:
 
-| Condition | Risk |
-| --- | --- |
-| 1000 files or more | critical |
-| 500 MB or more in total | critical |
+| Condition                        | Risk     |
+| -------------------------------- | -------- |
+| 1000 files or more               | critical |
+| 500 MB or more in total          | critical |
 | Any single file of 50 MB or more | critical |
-| 100 files or more | high |
-| 50 MB or more in total | high |
-| Anything else | low |
+| 100 files or more                | high     |
+| 50 MB or more in total           | high     |
+| Anything else                    | low      |
 
 For a high or critical run, `vfor` prints the summary, any warnings (for example that the path is inside a git repository), recommendations and the risk level, then asks:
 

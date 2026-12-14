@@ -43,7 +43,7 @@ python -c "import vexy_formi; vexy_formi.minify('src/')"
 
 - **JavaScript/TypeScript**: esbuild, swc, terser, biome, prettier
 - **CSS/SCSS**: biome, lightningcss, prettier
-- **Python**: ruff, black  
+- **Python**: ruff, black
 - **HTML**: html-minifier-terser, prettier
 - **JSON**: biome, jq, prettier
 - **TOML**: taplo, dprint
@@ -53,12 +53,14 @@ python -c "import vexy_formi; vexy_formi.minify('src/')"
 ## Configuration
 
 Set preferences via environment variables:
+
 - `VFOR_PREFERRED_JS_TOOL=esbuild`
 - `VFOR_PREFERRED_CSS_TOOL=biome`
 - `VFOR_PREFERRED_PYTHON_TOOL=ruff`
 - `VFOR_MAX_WORKERS=8`
 
 Or create `.vfor.json` in your project:
+
 ```json
 {
     "preferred_js_tool": "esbuild",

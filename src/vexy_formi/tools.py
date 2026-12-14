@@ -220,7 +220,9 @@ class ToolManager:
                 return True
 
             # Fallback to version check
-            result = subprocess.run([tool, "--version"], check=False, capture_output=True, timeout=3)
+            result = subprocess.run(
+                [tool, "--version"], check=False, capture_output=True, timeout=3
+            )
             return result.returncode == 0
         except Exception:
             return False
@@ -464,7 +466,9 @@ class ToolManager:
             max_retries = 2
             for attempt in range(max_retries + 1):
                 try:
-                    result = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=30)
+                    result = subprocess.run(
+                        cmd, check=False, capture_output=True, text=True, timeout=30
+                    )
 
                     if result.returncode == 0:
                         # For stdout-based tools like jq, capture output and write to file

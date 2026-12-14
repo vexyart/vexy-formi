@@ -87,7 +87,8 @@ class ToolInstaller:
 
             result = subprocess.run(
                 cmd,
-                check=False, capture_output=True,
+                check=False,
+                capture_output=True,
                 text=True,
                 timeout=300,  # 5 minute timeout
             )
@@ -153,7 +154,8 @@ class ToolInstaller:
             try:
                 result = subprocess.run(
                     "curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
-                    check=False, shell=True,
+                    check=False,
+                    shell=True,
                     capture_output=True,
                     text=True,
                     timeout=300,
@@ -387,7 +389,9 @@ class ToolInstaller:
             return False
 
         try:
-            result = subprocess.run(test_cmd, check=False, capture_output=True, text=True, timeout=10)
+            result = subprocess.run(
+                test_cmd, check=False, capture_output=True, text=True, timeout=10
+            )
             return result.returncode == 0
         except Exception:
             return False

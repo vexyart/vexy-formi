@@ -10,15 +10,20 @@ tags: [Command line]
 ## How arguments work
 
 - A positional argument can also be given by name: `vfor fmt src/` and `vfor fmt --path=src/` are the same.
+
 - Boolean flags switch on by name (`--verbose`) and off with a `no` prefix (`--nobackup`, `--norecursive`).
+
 - Flag names use underscores: `--dry_run`, `--create_baseline`.
+
 - Most flags also have a one-letter form, shown below.
+
 - List values are written as Python-style lists: `--exclude='["*.min.js", "vendor/**"]'`.
+
 - To see a command's flags without running it, put `--` before `--help`:
 
-    ```bash
-    vfor mini -- --help
-    ```
+  ```bash
+  vfor mini -- --help
+  ```
 
 ## fmt
 
@@ -32,18 +37,18 @@ vfor fmt src/ --norecursive # top level of src/ only
 vfor fmt src/ --dry_run --verbose
 ```
 
-| Flag | Short | Default | Meaning |
-| --- | --- | --- | --- |
-| `--path` | `-p` | `.` | File or directory to process |
-| `--recursive` | `-r` | on | Descend into subdirectories |
-| `--exclude` | `-e` | none | Extra exclusion patterns, as a list |
-| `--verbose` | `-v` | off | Print each file and a per-file result list |
-| `--backup` | `-b` | on | Intended to keep a backup of each file; see the note below |
-| `--dry_run` | `-d` | off | Find files and pick tools, but run nothing |
-| `--force` | `-f` | off | Skip the confirmation for large runs |
+| Flag          | Short | Default | Meaning                                                    |
+| ------------- | ----- | ------- | ---------------------------------------------------------- |
+| `--path`      | `-p`  | `.`     | File or directory to process                               |
+| `--recursive` | `-r`  | on      | Descend into subdirectories                                |
+| `--exclude`   | `-e`  | none    | Extra exclusion patterns, as a list                        |
+| `--verbose`   | `-v`  | off     | Print each file and a per-file result list                 |
+| `--backup`    | `-b`  | on      | Intended to keep a backup of each file; see the note below |
+| `--dry_run`   | `-d`  | off     | Find files and pick tools, but run nothing                 |
+| `--force`     | `-f`  | off     | Skip the confirmation for large runs                       |
 
 !!! note "`--backup` has no effect in this version"
-    The flag is passed along, but the code path that runs the tools does not write backup files. See [Safety and backups](safety.md).
+The flag is passed along, but the code path that runs the tools does not write backup files. See [Safety and backups](safety.md).
 
 The extensions `fmt` handles are listed in [Tools and file types](tools.md#format).
 
@@ -130,11 +135,11 @@ vfor benchmark src/
 vfor benchmark src/ --operation=format --verbose
 ```
 
-| Argument | Default | Meaning |
-| --- | --- | --- |
-| `path` | `.` | Directory or file |
-| `operation` | `both` | `minify`, `format` or `both` |
-| `verbose` | off | Show more detail |
+| Argument    | Default | Meaning                      |
+| ----------- | ------- | ---------------------------- |
+| `path`      | `.`     | Directory or file            |
+| `operation` | `both`  | `minify`, `format` or `both` |
+| `verbose`   | off     | Show more detail             |
 
 The benchmark runs the operation in dry-run mode, so no file is changed and no tool is executed. It measures file discovery, validation and tool selection, and reports counts and timings per extension.
 
@@ -145,11 +150,11 @@ vfor perf_check src/ --create_baseline   # record a baseline
 vfor perf_check src/                     # compare against it
 ```
 
-| Argument | Default | Meaning |
-| --- | --- | --- |
-| `path` | `.` | Directory to measure |
-| `operation` | `both` | `minify`, `format` or `both` |
-| `create_baseline` | off | Save a new baseline instead of comparing |
+| Argument          | Default | Meaning                                  |
+| ----------------- | ------- | ---------------------------------------- |
+| `path`            | `.`     | Directory to measure                     |
+| `operation`       | `both`  | `minify`, `format` or `both`             |
+| `create_baseline` | off     | Save a new baseline instead of comparing |
 
 Baselines are stored in `~/.cache/vfor/performance_baselines.json`. A slow-down of more than 15 % against the baseline counts as a regression.
 

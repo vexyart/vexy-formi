@@ -119,7 +119,7 @@ vfor fmt proj --exclude='["*.py", "legacy/**"]'
 ```
 
 !!! warning
-    Give `--exclude` a list in square brackets. A bare string such as `--exclude "*.py"` is split into single characters, one of which is `*`, and every file is excluded.
+Give `--exclude` a list in square brackets. A bare string such as `--exclude "*.py"` is split into single characters, one of which is `*`, and every file is excluded.
 
 For patterns you use every time, create a `.vforignore` file:
 

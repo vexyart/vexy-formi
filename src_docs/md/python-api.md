@@ -19,28 +19,28 @@ print(result)
 
 Keyword arguments are passed to `FileProcessor.format_files()` or `FileProcessor.minify_files()`:
 
-| Keyword | Default | Meaning |
-| --- | --- | --- |
-| `recursive` | `True` | Descend into subdirectories |
-| `exclude_patterns` | `None` | Extra gitignore-style patterns |
-| `max_workers` | `4` | Parallel workers |
-| `create_backup` | `True` | Accepted, but no backup is written; see [Safety and backups](safety.md) |
-| `dry_run` | `False` | Pick tools but run none |
-| `progress_callback` | `None` | Called after each file; see below |
+| Keyword             | Default | Meaning                                                                 |
+| ------------------- | ------- | ----------------------------------------------------------------------- |
+| `recursive`         | `True`  | Descend into subdirectories                                             |
+| `exclude_patterns`  | `None`  | Extra gitignore-style patterns                                          |
+| `max_workers`       | `4`     | Parallel workers                                                        |
+| `create_backup`     | `True`  | Accepted, but no backup is written; see [Safety and backups](safety.md) |
+| `dry_run`           | `False` | Pick tools but run none                                                 |
+| `progress_callback` | `None`  | Called after each file; see below                                       |
 
 !!! note
-    The keyword is `exclude_patterns`, not `exclude`. `vexy_formi.format("src/", exclude=[...])` raises `TypeError: FileProcessor.format_files() got an unexpected keyword argument 'exclude'`.
+The keyword is `exclude_patterns`, not `exclude`. `vexy_formi.format("src/", exclude=[...])` raises `TypeError: FileProcessor.format_files() got an unexpected keyword argument 'exclude'`.
 
 The return value is a dictionary:
 
-| Key | Meaning |
-| --- | --- |
-| `success` | `True` if at least one file succeeded |
-| `total_files` | Files found |
-| `successful`, `failed` | Counts |
-| `total_time` | Seconds |
-| `errors` | Error messages of the failed files |
-| `size_reduction_bytes`, `size_reduction_percent` | Only from `minify` |
+| Key                                              | Meaning                               |
+| ------------------------------------------------ | ------------------------------------- |
+| `success`                                        | `True` if at least one file succeeded |
+| `total_files`                                    | Files found                           |
+| `successful`, `failed`                           | Counts                                |
+| `total_time`                                     | Seconds                               |
+| `errors`                                         | Error messages of the failed files    |
+| `size_reduction_bytes`, `size_reduction_percent` | Only from `minify`                    |
 
 ## FileProcessor
 
@@ -61,12 +61,12 @@ for r in result.results:
 
 `FileProcessor(config=None)` loads the [configuration](configuration.md) when `config` is `None`.
 
-| Method | Returns |
-| --- | --- |
-| `format_files(paths, recursive=True, exclude_patterns=None, max_workers=4, create_backup=True, dry_run=False, progress_callback=None)` | `BatchResult` |
-| `minify_files(...)` | `BatchResult`, same arguments |
-| `format_file(file_path, create_backup=True, dry_run=False)` | `ProcessResult` |
-| `minify_file(file_path, create_backup=True, dry_run=False)` | `ProcessResult` |
+| Method                                                                                                                                 | Returns                       |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `format_files(paths, recursive=True, exclude_patterns=None, max_workers=4, create_backup=True, dry_run=False, progress_callback=None)` | `BatchResult`                 |
+| `minify_files(...)`                                                                                                                    | `BatchResult`, same arguments |
+| `format_file(file_path, create_backup=True, dry_run=False)`                                                                            | `ProcessResult`               |
+| `minify_file(file_path, create_backup=True, dry_run=False)`                                                                            | `ProcessResult`               |
 
 `BatchResult` fields: `total_files`, `successful`, `failed`, `total_time`, `total_size_before`, `total_size_after`, `results` (a list of `ProcessResult`). Properties: `success_rate`, `total_size_reduction`, `total_size_reduction_percent`.
 

@@ -90,7 +90,9 @@ class ToolUpdater:
             if self.verbose:
                 console.print(f"[dim]Running: {' '.join(cmd)}[/dim]")
 
-            result = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=timeout)
+            result = subprocess.run(
+                cmd, check=False, capture_output=True, text=True, timeout=timeout
+            )
 
             if result.returncode == 0:
                 if self.verbose and result.stdout.strip():
@@ -113,7 +115,9 @@ class ToolUpdater:
     def _get_version(self, check_cmd: list[str]) -> str | None:
         """Get version of a tool."""
         try:
-            result = subprocess.run(check_cmd, check=False, capture_output=True, text=True, timeout=10)
+            result = subprocess.run(
+                check_cmd, check=False, capture_output=True, text=True, timeout=10
+            )
             if result.returncode == 0:
                 # Extract version from output (varies by tool)
                 output = result.stdout.strip()

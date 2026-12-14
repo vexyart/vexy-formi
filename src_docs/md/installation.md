@@ -18,15 +18,19 @@ The Python dependencies are `fire`, `rich`, `pathspec` and `chardet`; the instal
 
 === "uv"
 
-    ```bash
-    uv tool install vexy-formi
-    ```
+````
+```bash
+uv tool install vexy-formi
+```
+````
 
 === "pip"
 
-    ```bash
-    python -m pip install vexy-formi
-    ```
+````
+```bash
+python -m pip install vexy-formi
+```
+````
 
 Check that the command is on your `PATH`:
 
@@ -55,12 +59,12 @@ Run `vfor tools` again; the new tools show as available. `vfor` caches the resul
 `vfor install` installs a fixed set of tools. Read what it does before you run it; it changes your system and writes files into the current directory.
 
 1. If Homebrew is missing on macOS or Linux, it runs the official Homebrew install script.
-2. If `npm` is missing, it installs Node.js with Homebrew.
-3. With Homebrew it installs `dprint`, `biome`, `esbuild`, `ruff`, `jq`, `yq` and `taplo`.
-4. With `npm install -g` it installs `@swc/cli` and `@swc/core`, `terser`, `lightningcss-cli`, `prettier` and `html-minifier-terser`.
-5. With `cargo` it installs `minhtml`, and with Homebrew `minify`.
-6. In the current directory it creates `dprint.json`, `biome.json`, `ruff.toml` and `.vfor.json`, each only if the file does not exist yet.
-7. It prints a summary table.
+1. If `npm` is missing, it installs Node.js with Homebrew.
+1. With Homebrew it installs `dprint`, `biome`, `esbuild`, `ruff`, `jq`, `yq` and `taplo`.
+1. With `npm install -g` it installs `@swc/cli` and `@swc/core`, `terser`, `lightningcss-cli`, `prettier` and `html-minifier-terser`.
+1. With `cargo` it installs `minhtml`, and with Homebrew `minify`.
+1. In the current directory it creates `dprint.json`, `biome.json`, `ruff.toml` and `.vfor.json`, each only if the file does not exist yet.
+1. It prints a summary table.
 
 ```bash
 cd ~/my-project     # the config files land here
@@ -83,14 +87,18 @@ uv pip install -e ".[dev,test]"
 
 === "uv"
 
-    ```bash
-    uv tool uninstall vexy-formi
-    ```
+````
+```bash
+uv tool uninstall vexy-formi
+```
+````
 
 === "pip"
 
-    ```bash
-    python -m pip uninstall vexy-formi
-    ```
+````
+```bash
+python -m pip uninstall vexy-formi
+```
+````
 
 This removes `vfor` only. Tools installed by `vfor install` stay; remove them with Homebrew, `npm` or `cargo`. Remove `~/.cache/vfor/` to delete the tool cache and performance baselines.

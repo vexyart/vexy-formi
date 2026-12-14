@@ -14,9 +14,9 @@ You give `vfor` a directory or a file and an operation:
 For each file the tool:
 
 1. Skips it if it matches an exclusion pattern, is empty, larger than 100 MB, binary, unreadable or not writable.
-2. Looks up the file's extension in a fixed list of tools for that operation, for example `.py` → `ruff`, then `black`.
-3. Runs the first tool that is installed. If that tool fails, it tries the next one.
-4. Records the size before and after.
+1. Looks up the file's extension in a fixed list of tools for that operation, for example `.py` → `ruff`, then `black`.
+1. Runs the first tool that is installed. If that tool fails, it tries the next one.
+1. Records the size before and after.
 
 At the end it prints a summary such as `Processed 4 files`. With `--verbose` it lists each file.
 
@@ -40,14 +40,14 @@ Successful files:
 
 ## Where to go next
 
-| If you want to… | Read |
-| --- | --- |
-| Install `vfor` and the tools it calls | [Installation](installation.md) |
-| Format a project for the first time | [Quick start](quickstart.md) |
-| Look up a command or flag | [CLI reference](cli.md) |
-| See which tool handles which file type | [Tools and file types](tools.md) |
-| Change worker count or exclusion patterns | [Configuration](configuration.md) |
-| Understand what is skipped, what is asked, what is backed up | [Safety and backups](safety.md) |
-| Call it from Python | [Python API](python-api.md) |
-| Fix a problem | [Troubleshooting](troubleshooting.md) |
-| Work on the code | [Development](development.md) |
+| If you want to…                                              | Read                                  |
+| ------------------------------------------------------------ | ------------------------------------- |
+| Install `vfor` and the tools it calls                        | [Installation](installation.md)       |
+| Format a project for the first time                          | [Quick start](quickstart.md)          |
+| Look up a command or flag                                    | [CLI reference](cli.md)               |
+| See which tool handles which file type                       | [Tools and file types](tools.md)      |
+| Change worker count or exclusion patterns                    | [Configuration](configuration.md)     |
+| Understand what is skipped, what is asked, what is backed up | [Safety and backups](safety.md)       |
+| Call it from Python                                          | [Python API](python-api.md)           |
+| Fix a problem                                                | [Troubleshooting](troubleshooting.md) |
+| Work on the code                                             | [Development](development.md)         |
