@@ -977,17 +977,27 @@
 <p><code>vfor</code> is built with <a href="https://github.com/google/python-fire">Python Fire</a> from the <code>VFor</code> class in <code>src/vexy_formi/cli.py</code>. Run <code>vfor</code> with no command to list the commands.</p>
 <h2 id="how-arguments-work">How arguments work<a aria-label="Permanent link" class="headerlink" href="#how-arguments-work" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A positional argument can also be given by name: <code>vfor fmt src/</code> and <code>vfor fmt --path=src/</code> are the same.</li>
-<li>Boolean flags switch on by name (<code>--verbose</code>) and off with a <code>no</code> prefix (<code>--nobackup</code>, <code>--norecursive</code>).</li>
-<li>Flag names use underscores: <code>--dry_run</code>, <code>--create_baseline</code>.</li>
-<li>Most flags also have a one-letter form, shown below.</li>
-<li>List values are written as Python-style lists: <code>--exclude='["*.min.js", "vendor/**"]'</code>.</li>
+<li>
+<p>A positional argument can also be given by name: <code>vfor fmt src/</code> and <code>vfor fmt --path=src/</code> are the same.</p>
+</li>
+<li>
+<p>Boolean flags switch on by name (<code>--verbose</code>) and off with a <code>no</code> prefix (<code>--nobackup</code>, <code>--norecursive</code>).</p>
+</li>
+<li>
+<p>Flag names use underscores: <code>--dry_run</code>, <code>--create_baseline</code>.</p>
+</li>
+<li>
+<p>Most flags also have a one-letter form, shown below.</p>
+</li>
+<li>
+<p>List values are written as Python-style lists: <code>--exclude='["*.min.js", "vendor/**"]'</code>.</p>
+</li>
 <li>
 <p>To see a command's flags without running it, put <code>--</code> before <code>--help</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vfor<span class="w"> </span>mini<span class="w"> </span>--<span class="w"> </span>--help
-</code></pre></div>
 </li>
 </ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vfor<span class="w"> </span>mini<span class="w"> </span>--<span class="w"> </span>--help
+</code></pre></div>
 <h2 id="fmt">fmt<a aria-label="Permanent link" class="headerlink" href="#fmt" title="Permanent link">&para;</a></h2>
 <p>Format files in place.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vfor<span class="w"> </span>fmt<span class="w">                    </span><span class="c1"># current directory, recursively</span>
@@ -1052,8 +1062,8 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title"><code>--backup</code> has no effect in this version</p>
-<p>The flag is passed along, but the code path that runs the tools does not write backup files. See <a href="../safety/">Safety and backups</a>.</p>
 </div>
+<p>The flag is passed along, but the code path that runs the tools does not write backup files. See <a href="../safety/">Safety and backups</a>.</p>
 <p>The extensions <code>fmt</code> handles are listed in <a href="../tools/#format">Tools and file types</a>.</p>
 <h2 id="mini">mini<a aria-label="Permanent link" class="headerlink" href="#mini" title="Permanent link">&para;</a></h2>
 <p>Minify files in place. Same flags as <code>fmt</code>.</p>
